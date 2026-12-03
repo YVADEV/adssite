@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import SiteFooter from "@/components/layout/SiteFooter";
@@ -10,6 +10,7 @@ import { GoogleReviews } from "@/components/reviews/GoogleReviewsMobile";
 import { HeroIntroVideo } from "@/components/media/HeroIntroVideo";
 import { LazyVideo } from "@/components/media/LazyVideo";
 import { EMERGENCY_HREF, FIXED_TEETH_HREF } from "@/config/services";
+import { CLINIC } from "@/lib/contact";
 import { pricingData } from "@/config/pricing";
 import { useIdleMedia } from "@/hooks/useIdleMedia";
 import vdScaun from "@/assets/VDscaun.jpg";
@@ -306,7 +307,7 @@ function TeamBentoBanner({
   );
 }
 
-export default function HomePageClient() {
+export default function HomePageClient({ children }: { children?: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const pageContentRef = useRef<HTMLDivElement>(null);
   const contactSectionRef = useRef<HTMLDivElement>(null);
@@ -334,30 +335,29 @@ export default function HomePageClient() {
             className="ads-hero-editorial relative z-[2] -mt-9 bg-[#0f1115] px-5 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] pt-6 text-white md:absolute md:inset-0 md:z-auto md:mt-0 md:flex md:flex-col md:items-start md:justify-end md:bg-transparent md:px-7 md:py-8 md:pb-8 lg:px-9 lg:py-10"
           >
             <div className="max-w-[720px]">
-              <p className="ads-eyebrow text-white/70">Stomatologie multidisciplinară în Cluj-Napoca</p>
-              <h1 className="ads-hero-title-lime mt-3 max-w-[18ch] text-balance text-[clamp(32px,9.4vw,40px)] font-extrabold leading-[1.02] tracking-[-0.045em] md:mt-4 md:text-[clamp(3.5rem,4.2vw,4.25rem)] md:leading-[1.05] md:tracking-[-0.035em]">
-                Implantologie și reabilitare orală complexă
+              <p className="ads-eyebrow text-white/70">Cabinet stomatologic Cluj-Napoca</p>
+              <h1 className="ads-hero-title-lime mt-3 max-w-[22ch] text-balance text-[clamp(28px,8vw,40px)] font-extrabold leading-[1.05] tracking-[-0.045em] md:mt-4 md:text-[clamp(2.6rem,3.6vw,3.75rem)] md:leading-[1.08] md:tracking-[-0.035em]">
+                Cabinet stomatologic Cluj. Avem grijă de zâmbetul dvs.
               </h1>
               <p className="mt-4 max-w-[52ch] text-[16px] font-medium leading-[1.55] text-pretty text-white/90 md:mt-5 md:text-[clamp(1.05rem,1.15vw,1.125rem)] md:leading-[1.5]">
-                Diagnostic, chirurgie, protetică și parodontologie integrate într-un singur plan de tratament.
+                Servicii complete de stomatologie și turism dentar, medic stomatolog Cluj, laborator propriu și programare vizibilă de la primul ecran.
               </p>
               <p className="mt-3 max-w-[52ch] text-[14px] font-medium leading-[1.5] text-white/65 md:mt-4 md:text-[clamp(14px,2vw,18px)]">
-                Laborator dentar propriu • Flux digital • Echipă multidisciplinară
+                {CLINIC.addressShort} · {CLINIC.hoursDisplay}
               </p>
-              <div className="mt-7 hidden max-w-[520px] items-center gap-3 md:flex">
+              <div className="mt-7 flex max-w-[560px] flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <a
                   href="#contact"
                   className="ads-btn-lit inline-flex min-h-[52px] items-center justify-center rounded-full px-6 text-[15px] font-semibold"
                 >
                   Programează o consultație
                 </a>
-                <Link
-                  href="/cazuri/"
-                  prefetch={false}
-                  className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/30 px-6 text-[15px] font-semibold text-white transition duration-200 hover:bg-white/10"
+                <a
+                  href={`tel:${CLINIC.phoneTel}`}
+                  className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/30 bg-white/5 px-6 text-[15px] font-semibold text-white"
                 >
-                  Vezi cazuri reale
-                </Link>
+                  {CLINIC.phoneDisplay}
+                </a>
               </div>
             </div>
           </div>
@@ -687,6 +687,8 @@ export default function HomePageClient() {
       <div ref={contactSectionRef} data-anim="section">
         <BookingSection source="home-page" />
       </div>
+
+      {children}
 
       <footer>
         <SiteFooter />

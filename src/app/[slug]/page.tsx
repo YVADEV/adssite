@@ -88,28 +88,28 @@ export default async function BlogArticlePage({ params }: Props) {
         ])}
       />
       <JsonLd data={blogPostingLd(post)} />
-      <main className="bg-black pb-20 text-white">
+      <main className="ads-light-surface pb-20">
         <article className="mx-auto w-full max-w-[1680px] px-4 pt-8 md:px-8 md:pt-12 lg:px-12">
-          <nav aria-label="Breadcrumb" className="text-[14px] text-white/55">
+          <nav aria-label="Breadcrumb" className="text-[14px] text-black/55">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-white">
+                <Link href="/" className="hover:text-black">
                   Acasă
                 </Link>
               </li>
               <li aria-hidden>/</li>
               <li>
-                <Link href="/blog/" className="hover:text-white">
+                <Link href="/blog/" className="hover:text-black">
                   Blog
                 </Link>
               </li>
               <li aria-hidden>/</li>
-              <li className="max-w-[48ch] truncate text-white/80">{post.title}</li>
+              <li className="max-w-[48ch] truncate text-black/80">{post.title}</li>
             </ol>
           </nav>
 
           <header className="mx-auto mt-10 max-w-[760px]">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/50">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-black/50">
               {post.categories[0] ?? "Blog"}
             </p>
             <h1 className="mt-3 text-[34px] font-extrabold leading-[1.05] tracking-[-0.04em] text-balance md:text-[52px] md:leading-[1.06]">
@@ -130,8 +130,8 @@ export default async function BlogArticlePage({ params }: Props) {
                 </span>
               )}
               <div>
-                <p className="text-[16px] font-semibold text-white">{post.authorName}</p>
-                <p className="text-[14px] text-white/60">
+                <p className="text-[16px] font-semibold text-black">{post.authorName}</p>
+                <p className="text-[14px] text-black/60">
                   <time dateTime={post.datePublished}>{formatBlogDate(post.datePublished)}</time>
                   <span aria-hidden> · </span>
                   <span>{post.readingMinutes} min citire</span>
@@ -163,11 +163,11 @@ export default async function BlogArticlePage({ params }: Props) {
               aria-label="Cuprins"
               className="mx-auto mt-10 max-w-[760px] rounded-[20px] border border-white/10 bg-white/[0.03] p-5 lg:hidden"
             >
-              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/50">În acest articol</p>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-black/50">În acest articol</p>
               <ol className="mt-3 list-decimal space-y-2 pl-5">
                 {post.headings.map((heading) => (
                   <li key={heading.id}>
-                    <a href={`#${heading.id}`} className="text-[15px] leading-[1.45] text-white/80 hover:text-white">
+                    <a href={`#${heading.id}`} className="text-[15px] leading-[1.45] text-black/80 hover:text-black">
                       {heading.text}
                     </a>
                   </li>
@@ -177,15 +177,15 @@ export default async function BlogArticlePage({ params }: Props) {
           ) : null}
 
           <div className={`mx-auto mt-12 grid max-w-[1100px] grid-cols-1 gap-12 ${showToc ? "lg:grid-cols-[minmax(0,1fr)_260px]" : ""}`}>
-            <div className="ads-blog-prose mx-auto w-full max-w-[760px]" dangerouslySetInnerHTML={{ __html: post.html }} />
+            <div className="ads-blog-prose ads-blog-prose-light mx-auto w-full max-w-[760px]" dangerouslySetInnerHTML={{ __html: post.html }} />
             {showToc ? (
               <aside className="hidden lg:block">
-                <div className="sticky top-28 rounded-[20px] border border-white/10 bg-white/[0.03] p-5">
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/50">În acest articol</p>
+                <div className="sticky top-28 rounded-[20px] border border-black/10 bg-white p-5">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-black/50">În acest articol</p>
                   <ul className="mt-4 space-y-2">
                     {post.headings.map((heading) => (
                       <li key={heading.id}>
-                        <a href={`#${heading.id}`} className="text-[15px] leading-[1.45] text-white/75 hover:text-white">
+                        <a href={`#${heading.id}`} className="text-[15px] leading-[1.45] text-black/75 hover:text-black">
                           {heading.text}
                         </a>
                       </li>

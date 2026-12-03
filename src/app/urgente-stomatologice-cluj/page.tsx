@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import Urgente24PageClient from "@/components/services/Urgente24PageClient";
@@ -57,6 +58,7 @@ export default function UrgenteStomatologiceClujPage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <Urgente24PageClient />
+      <RecoveredWpCopy path="/urgente-stomatologice-cluj/" />
     </PrototypeFrame>
   );
 }

@@ -39,6 +39,17 @@ export default function ContactPage() {
   return (
     <PrototypeFrame>
       <main className="min-w-0 bg-black pb-24 text-white">
+        <section className="border-b border-white/10 bg-[#111] px-4 py-5 md:px-8 lg:px-12">
+          <div className="mx-auto flex w-full max-w-[1680px] flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <a href={`tel:${CLINIC.phoneTel}`} className="text-[18px] font-semibold">
+              {CLINIC.phoneDisplay}
+            </a>
+            <p className="text-[16px] text-white/80">{CLINIC.hoursDisplay}</p>
+            <a href={CLINIC.mapsPlaceUrl} className="text-[16px] text-white/80 underline underline-offset-4">
+              {CLINIC.addressShort}
+            </a>
+          </div>
+        </section>
         <section className="relative w-full overflow-hidden bg-black">
           <div className="relative aspect-[1024/456] w-full">
             <img

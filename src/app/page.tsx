@@ -1,4 +1,5 @@
 import HomePageClient from "@/components/home/HomePageClient";
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 
 export default function Home() {
   return (
@@ -17,7 +18,9 @@ export default function Home() {
         media="(min-width: 769px)"
         fetchPriority="high"
       />
-      <HomePageClient />
+      <HomePageClient>
+        <RecoveredWpCopy path="/" />
+      </HomePageClient>
     </div>
   );
 }

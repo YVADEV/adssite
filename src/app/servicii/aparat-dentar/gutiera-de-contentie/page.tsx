@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import GutieraContentiePageClient from "@/components/services/GutieraContentiePageClient";
@@ -50,6 +51,7 @@ export default function GutieraContentiePage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <GutieraContentiePageClient />
+      <RecoveredWpCopy path="/servicii/aparat-dentar/gutiera-de-contentie/" />
     </PrototypeFrame>
   );
 }

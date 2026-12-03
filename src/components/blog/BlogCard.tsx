@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { authorInitials, formatBlogDate, type BlogPost } from "@/lib/blog";
+import { authorInitials, cardExcerpt, formatBlogDate, type BlogPost } from "@/lib/blog";
 
 export function BlogCard({
   post,
@@ -27,7 +27,7 @@ export function BlogCard({
         href={post.path}
         className={
           featured
-            ? "relative block min-h-[240px] overflow-hidden bg-black md:min-h-[420px]"
+            ? "relative block min-h-[200px] overflow-hidden bg-black md:min-h-[280px]"
             : "relative block aspect-[16/10] overflow-hidden bg-black"
         }
       >
@@ -66,7 +66,7 @@ export function BlogCard({
           </Link>
         </TitleTag>
         <p className={`mt-3 text-white/75 ${featured ? "text-[17px] leading-[1.65] md:text-[19px]" : "line-clamp-3 text-[16px] leading-[1.6]"}`}>
-          {post.excerpt}
+          {cardExcerpt(post)}
         </p>
         <div className="mt-auto flex items-center gap-3 pt-6">
           {post.authorPhoto ? (

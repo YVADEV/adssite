@@ -81,6 +81,32 @@ export function relatedPosts(post: BlogPost, limit = 3): BlogPost[] {
   return pool.slice(0, limit);
 }
 
+function normalizeExcerptSource(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+export function cardExcerpt(post: BlogPost): string {
+  const excerpt = post.excerpt.trim();
+  const title = normalizeExcerptSource(post.title);
+  const tokens = title.split(/[^a-z0-9]+/).filter((token) => token.length > 4);
+  const excerptNorm = normalizeExcerptSource(excerpt);
+  const distinctive = tokens.filter((token) => !["implant", "dentar", "dinti", "alverna", "dental", "studio"].includes(token));
+  const matchesTitle =
+    distinctive.length > 0
+      ? distinctive.some((token) => excerptNorm.includes(token))
+      : tokens.filter((token) => excerptNorm.includes(token)).length >= 2;
+  if (excerpt && matchesTitle) return excerpt;
+  const fromBody = post.html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!fromBody) return excerpt;
+  return fromBody.length > 220 ? `${fromBody.slice(0, 217).trim()}…` : fromBody;
+}
+
 export function formatBlogDate(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;

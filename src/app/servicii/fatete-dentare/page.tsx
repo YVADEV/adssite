@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import FateteDentarePageClient from "@/components/services/FateteDentarePageClient";
@@ -62,6 +63,7 @@ export default function FateteDentarePage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <FateteDentarePageClient />
+      <RecoveredWpCopy path="/servicii/fatete-dentare/" />
     </PrototypeFrame>
   );
 }

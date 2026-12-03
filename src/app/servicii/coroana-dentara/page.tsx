@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import CoroanaDentaraPageClient from "@/components/services/CoroanaDentaraPageClient";
@@ -58,6 +59,7 @@ export default function CoroanaDentaraPage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <CoroanaDentaraPageClient />
+      <RecoveredWpCopy path="/servicii/coroana-dentara/" />
     </PrototypeFrame>
   );
 }

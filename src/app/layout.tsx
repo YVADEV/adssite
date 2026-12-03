@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(origin),
     title: {
-      default: `${BUSINESS.name} | Clinică stomatologică premium în Cluj`,
+      default: "Cabinet stomatologic - Stomatologie Alverna Dental Cluj",
       template: `%s | ${BUSINESS.name}`,
     },
     description: BUSINESS.description,
@@ -43,12 +43,12 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "ro_RO",
       url: `${origin}/`,
       siteName: BUSINESS.name,
-      title: `${BUSINESS.name} | Clinică stomatologică premium în Cluj`,
+      title: "Cabinet stomatologic - Stomatologie Alverna Dental Cluj",
       description: BUSINESS.description,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${BUSINESS.name} | Clinică stomatologică premium în Cluj`,
+      title: "Cabinet stomatologic - Stomatologie Alverna Dental Cluj",
       description: BUSINESS.description,
     },
     robots: staging

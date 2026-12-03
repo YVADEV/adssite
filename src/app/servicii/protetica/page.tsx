@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import ProteticaPageClient from "@/components/services/ProteticaPageClient";
@@ -62,6 +63,7 @@ export default function ProteticaPage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <ProteticaPageClient />
+      <RecoveredWpCopy path="/servicii/protetica/" />
     </PrototypeFrame>
   );
 }

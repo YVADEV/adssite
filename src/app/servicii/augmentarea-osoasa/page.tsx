@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import AugmentareaOsoasaPageClient from "@/components/services/AugmentareaOsoasaPageClient";
@@ -58,6 +59,7 @@ export default function AugmentareaOsoasaPage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <AugmentareaOsoasaPageClient />
+      <RecoveredWpCopy path="/servicii/augmentarea-osoasa/" />
     </PrototypeFrame>
   );
 }

@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import SparkServicePageClient from "@/components/services/SparkServicePageClient";
@@ -50,6 +51,7 @@ export default function SparkPage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <SparkServicePageClient />
+      <RecoveredWpCopy path="/servicii/aparat-dentar/spark/" />
     </PrototypeFrame>
   );
 }

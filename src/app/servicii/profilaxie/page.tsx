@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import ProfilaxiePageClient from "@/components/services/ProfilaxiePageClient";
@@ -58,6 +59,7 @@ export default function ProfilaxiePage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <ProfilaxiePageClient />
+      <RecoveredWpCopy path="/servicii/profilaxie/" />
     </PrototypeFrame>
   );
 }

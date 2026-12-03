@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import DentistClujPageClient from "@/components/services/DentistClujPageClient";
@@ -50,6 +51,7 @@ export default function DentistClujPage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <DentistClujPageClient />
+      <RecoveredWpCopy path="/servicii/dentist-cluj/" />
     </PrototypeFrame>
   );
 }

@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import ImplantDentarPageClient from "@/components/services/ImplantDentarPageClient";
@@ -66,6 +67,7 @@ export default function ImplantDentarPage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <ImplantDentarPageClient />
+      <RecoveredWpCopy path="/servicii/implant-dentar/" />
     </PrototypeFrame>
   );
 }

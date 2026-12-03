@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { cardExcerpt, getPostBySlug } from "./blog";
 import { formatBlogHtml, readingMinutes } from "./blog-html";
+import { recoveredHtml } from "./wp-pages";
 
 describe("formatBlogHtml", () => {
   it("keeps a single document H2 outline and IDs for TOC", () => {
@@ -36,5 +38,22 @@ describe("formatBlogHtml", () => {
 
   it("does not invent a reading time of zero", () => {
     assert.equal(readingMinutes("<p>unu doi trei</p>") >= 1, true);
+  });
+});
+
+describe("recovered WordPress copy", () => {
+  it("keeps the long implant essay and does not dump the homepage", () => {
+    const html = recoveredHtml("/servicii/implant-dentar/");
+    assert.equal(html.includes("implant"), true);
+    assert.equal(html.split(/\s+/).length > 2000, true);
+  });
+});
+
+describe("blog card excerpts", () => {
+  it("does not put the full-mouth cost teaser on the longevity article", () => {
+    const post = getPostBySlug("cat-rezista-un-implant-dentar");
+    assert.ok(post);
+    const excerpt = cardExcerpt(post);
+    assert.equal(/reabilitare totala/i.test(excerpt), false);
   });
 });

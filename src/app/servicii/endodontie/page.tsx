@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import EndodontiePageClient from "@/components/services/EndodontiePageClient";
@@ -58,6 +59,7 @@ export default function EndodontiePage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <EndodontiePageClient />
+      <RecoveredWpCopy path="/servicii/endodontie/" />
     </PrototypeFrame>
   );
 }

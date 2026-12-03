@@ -68,7 +68,7 @@ export const BUSINESS = {
   name: "Alverna Dental Studio",
   legalName: "Alverna Dental Studio",
   description:
-    "Clinică stomatologică premium în Cluj-Napoca. Implantologie, ortodonție, estetică dentară, profilaxie, pedodonție și urgențe stomatologice.",
+    "Cabinet stomatologic Cluj la Alverna Dental Studio: stomatologie, implant dentar, aparat dentar, profilaxie, pedodonție și urgențe stomatologice în Cluj-Napoca.",
   phone: "+40748085933",
   phoneDisplay: "+40 748 085 933",
   email: "contact@alvernadental.com",
@@ -139,4 +139,5 @@ export const STATIC_ROUTES = [
   "/politica-de-cookies/",
   "/termeni-si-conditii/",
   "/urgente-stomatologice-cluj/",
+  "/oferte-speciale/",
 ] as const;

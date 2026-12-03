@@ -1,3 +1,4 @@
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 import type { Metadata } from "next";
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import EsteticaDentaraPageClient from "@/components/services/EsteticaDentaraPageClient";
@@ -50,6 +51,7 @@ export default function EsteticaDentaraPage() {
       <JsonLd data={serviceLd({ name: NAME, description: DESCRIPTION, url })} />
       <JsonLd data={faqLd(faqItems)} />
       <EsteticaDentaraPageClient />
+      <RecoveredWpCopy path="/servicii/estetica-dentara/" />
     </PrototypeFrame>
   );
 }

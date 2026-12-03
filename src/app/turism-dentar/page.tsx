@@ -1,4 +1,5 @@
 "use client";
+import { RecoveredWpCopy } from "@/components/seo/RecoveredWpCopy";
 
 import PrototypeFrame from "@/components/prototype/PrototypeFrame";
 import { LazyVideo } from "@/components/media/LazyVideo";
@@ -140,6 +141,7 @@ export default function TurismDentarPage() {
             </div>
           </div>
         </section>
+              <RecoveredWpCopy path="/turism-dentar/" />
       </main>
     </PrototypeFrame>
   );

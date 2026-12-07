@@ -30,7 +30,7 @@ export function BlogTopicFilter({ posts }: { posts: BlogPost[] }) {
             type="button"
             onClick={() => setTopic(item.id)}
             className={`inline-flex min-h-11 items-center rounded-full border px-4 text-[15px] font-semibold ${
-              topic === item.id ? "border-[color:var(--ads-accent)] bg-[color:var(--ads-accent)] text-black" : "border-black/15 bg-white text-black"
+              topic === item.id ? "border-[color:var(--ads-accent)] bg-[color:var(--ads-accent)] text-black" : "border-white/20 bg-transparent text-white"
             }`}
           >
             {item.label}

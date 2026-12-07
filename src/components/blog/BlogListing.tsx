@@ -18,18 +18,18 @@ export function BlogListing({
 
   return (
     <PrototypeFrame darkHeader>
-      <main className="ads-light-surface pb-20">
+      <main className="bg-black pb-20 text-white">
         <header className="mx-auto w-full max-w-[1680px] px-4 pb-10 pt-10 md:px-8 md:pt-16 lg:px-12">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-black/50">Jurnal clinic</p>
-          <h1 className="mt-3 max-w-[12ch] text-[40px] font-extrabold leading-[0.92] tracking-[-0.05em] md:text-[64px]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-white/50">Jurnal clinic</p>
+          <h1 className="ads-hero-title-lime mt-3 max-w-[12ch] text-[40px] font-extrabold leading-[0.92] tracking-[-0.05em] md:text-[64px]">
             {BLOG_INDEX_TITLE}
           </h1>
           {page > 1 ? (
-            <p className="mt-3 text-[15px] text-black/55">
+            <p className="mt-3 text-[15px] text-white/55">
               Pagina {page} din {pageCount}
             </p>
           ) : null}
-          <p className="mt-5 max-w-[720px] text-[16px] leading-[1.6] text-black/75 md:text-[21px] md:leading-[1.65]">
+          <p className="mt-5 max-w-[720px] text-[16px] leading-[1.6] text-white/80 md:text-[21px] md:leading-[1.65]">
             {BLOG_INDEX_DESCRIPTION}
           </p>
         </header>

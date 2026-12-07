@@ -381,42 +381,6 @@ export default function HomePageClient({ children }: { children?: ReactNode }) {
         </div>
       </section>
 
-      <section id="cazuri" data-anim="section" className="bg-[#ececec] pb-[96px] pt-20 md:pb-[120px] md:pt-28 lg:pb-[140px] lg:pt-[160px]">
-        <SectionTitle title="Cazuri" />
-        <div className="mx-auto mt-4 w-full max-w-[1680px] px-4 md:px-6 lg:px-8">
-          <div className="flex flex-col">
-            <div className="order-2 mt-4 flex flex-col gap-4 md:order-1 md:mt-0 md:gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-[640px]">
-              <p className="text-[18px] font-medium leading-[1.5] text-white md:text-[21px]">
-                {featuredCase.subtitle}
-              </p>
-              <p className="mt-3 text-[16px] font-medium leading-[1.4] text-white/70 md:text-[18px]">
-                {featuredCase.doctor.name} · {featuredCase.doctor.role}
-              </p>
-            </div>
-            <Link
-              href={featuredCase.path}
-              className="inline-flex min-h-[48px] items-center justify-center self-start rounded-full bg-black px-5 text-center text-[18px] font-semibold text-white transition duration-200 hover:opacity-90 min-[480px]:text-[21px]"
-            >
-              Vezi cazul
-            </Link>
-            </div>
-
-          {featuredBefore && featuredAfter ? (
-            <BeforeAfterCompare
-              beforeSrc={belowFoldMedia ? featuredBefore.image.src : ""}
-              afterSrc={belowFoldMedia ? featuredAfter.image.src : ""}
-              beforeAlt={featuredBefore.alt}
-              afterAlt={featuredAfter.alt}
-              beforePosition={featuredBefore.objectPosition}
-              afterPosition={featuredAfter.objectPosition}
-              className="order-1 mt-4 aspect-[4/3] w-full rounded-[24px] md:order-2 md:mt-10 sm:aspect-[16/10] lg:aspect-[21/10]"
-            />
-          ) : null}
-          </div>
-        </div>
-      </section>
-
       <section data-anim="section" className="bg-[#ececec] pb-[90px] pt-[30px] lg:pb-[180px]">
         <div className="mx-auto w-full max-w-[1680px] px-4 md:px-8 lg:px-12">
           <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[auto_1fr] lg:gap-10">
@@ -524,6 +488,42 @@ export default function HomePageClient({ children }: { children?: ReactNode }) {
             <Link href="/testimoniale/" prefetch={false} className="inline-flex min-h-[44px] items-center text-white/80 underline decoration-white/25 underline-offset-4 hover:text-white">
               Testimoniale
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section id="cazuri" data-anim="section" className="bg-[#ececec] pb-[96px] pt-20 md:pb-[120px] md:pt-28 lg:pb-[140px] lg:pt-[160px]">
+        <SectionTitle title="Cazuri" />
+        <div className="mx-auto mt-4 w-full max-w-[1680px] px-4 md:px-6 lg:px-8">
+          <div className="flex flex-col">
+            <div className="order-2 mt-4 flex flex-col gap-4 md:order-1 md:mt-0 md:gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-[640px]">
+              <p className="text-[18px] font-medium leading-[1.5] text-white md:text-[21px]">
+                {featuredCase.subtitle}
+              </p>
+              <p className="mt-3 text-[16px] font-medium leading-[1.4] text-white/70 md:text-[18px]">
+                {featuredCase.doctor.name} · {featuredCase.doctor.role}
+              </p>
+            </div>
+            <Link
+              href={featuredCase.path}
+              className="inline-flex min-h-[48px] items-center justify-center self-start rounded-full bg-black px-5 text-center text-[18px] font-semibold text-white transition duration-200 hover:opacity-90 min-[480px]:text-[21px]"
+            >
+              Vezi cazul
+            </Link>
+            </div>
+
+          {featuredBefore && featuredAfter ? (
+            <BeforeAfterCompare
+              beforeSrc={belowFoldMedia ? featuredBefore.image.src : ""}
+              afterSrc={belowFoldMedia ? featuredAfter.image.src : ""}
+              beforeAlt={featuredBefore.alt}
+              afterAlt={featuredAfter.alt}
+              beforePosition={featuredBefore.objectPosition}
+              afterPosition={featuredAfter.objectPosition}
+              className="order-1 mt-4 aspect-[4/3] w-full rounded-[24px] md:order-2 md:mt-10 sm:aspect-[16/10] lg:aspect-[21/10]"
+            />
+          ) : null}
           </div>
         </div>
       </section>
